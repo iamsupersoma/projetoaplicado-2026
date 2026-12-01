@@ -3395,7 +3395,7 @@ async function renderBancaInviteCard(container, stage){
 /* ======================= ADMIN: FERRAMENTAS TAB ======================= */
 const ADMIN_TOOLS = [
   { href: '?cronometro=1', icon: 'timer', title: 'Cronômetro',
-    desc: 'Contagem em tela cheia para apresentações: 10 min do grupo, aplausos, 5 min de considerações da banca e aplausos. Tempos editáveis.' },
+    desc: 'Contagem em tela cheia para apresentações: 10 min do grupo, agradecimento, 5 min de considerações da banca e agradecimento. Tempos editáveis.' },
   { href: '?sorteio=1', icon: 'shuffle', title: 'Sorteio da ordem',
     desc: 'Sorteia a ordem dos grupos para bancas ou atividades de aula, revelando posição por posição. O cronômetro segue a ordem sorteada.' },
   { href: 'convite.html?etapa=2', icon: 'megaphone', title: 'Convite da banca',
@@ -4657,7 +4657,7 @@ function tmRender(){
   } else {
     const first = v === 'applause1', nxt = tmNextGroup(1);
     $('tmApEyebrow').textContent = first ? (cfg.labels.talk === TIMER_CFG_DEFAULT.labels.talk ? 'Fim da apresentação' : 'Fim · ' + cfg.labels.talk) : (cfg.labels.banca === TIMER_CFG_DEFAULT.labels.banca ? 'Fim das considerações' : 'Fim · ' + cfg.labels.banca);
-    $('tmApText').textContent = (first ? 'Obrigado, ' : 'Parabéns, ') + S.group;
+    $('tmApText').textContent = (first ? '' : 'Parabéns, ') + S.group;
     $('tmApNext').textContent = first && S.useBanca !== false ? 'A seguir: ' + cfg.labels.banca + ' · ' + tmMins(S.durations.banca) : (nxt ? 'A seguir: ' + nxt.group : 'Fim das apresentações');
   }
   const idx = TIMER_ORDER.indexOf(v);
@@ -4696,9 +4696,9 @@ function renderTimerPage(){
           </ol>
           <div class="tm-applause" aria-live="polite">
             <div class="tm-rings"><i></i><i></i><i></i><i></i></div>
-            <div class="tm-emoji" aria-hidden="true">👏</div>
+            <div class="tm-emoji" aria-hidden="true">🙏</div>
             <p class="tm-ap-eyebrow" id="tmApEyebrow">Fim da apresentação</p>
-            <h2>Aplausos</h2>
+            <h2>Obrigado</h2>
             <p class="tm-ap-text" id="tmApText"></p>
             <div class="tm-ap-next" id="tmApNext"></div>
           </div>
@@ -4740,7 +4740,7 @@ function renderTimerPage(){
             </div>
             <div class="tm-row">
               <div class="tm-field"><label for="tmInFinal">Alerta final (seg.)</label><input id="tmInFinal" type="text" inputmode="numeric"></div>
-              <div class="tm-field"><label for="tmOnZero">Ao zerar</label><select id="tmOnZero"><option value="applause">Aplausos</option><option value="overtime">Continuar</option></select></div>
+              <div class="tm-field"><label for="tmOnZero">Ao zerar</label><select id="tmOnZero"><option value="applause">Obrigado</option><option value="overtime">Continuar</option></select></div>
             </div>
             <div class="tm-row">
               <div class="tm-field"><label for="tmMode">Contagem</label><select id="tmMode"><option value="down">Regressiva</option><option value="up">Progressiva</option></select></div>
