@@ -3334,9 +3334,28 @@ function renderAdminConfigTab(body){
         <div class="simple-row"><div class="meta"><strong>Registro de alunos</strong><span>${esc(alunoUrl)}</span></div><button class="btn-sm" id="copyAlunoUrl">Copiar</button></div>
         <div class="simple-row"><div class="meta"><strong>Acesso da banca (Professores/Banca)</strong><span>${esc(profUrl)}</span></div><button class="btn-sm" id="copyProfUrl">Copiar</button></div>
       </div>
+    </div>
+    <div class="admin-section" style="margin-top:16px;">
+      <h3 style="margin-bottom:14px;">Privacidade da banca</h3>
+      <label style="display:flex; align-items:flex-start; gap:10px; cursor:pointer;">
+        <input type="checkbox" id="cfgAnonBanca" style="margin-top:3px; width:auto;" disabled>
+        <span><strong style="display:block; font-size:14px;">Anonimizar os membros da banca para os alunos</strong>
+          <span class="hint" style="display:block; margin-top:2px;">Na página do grupo, os avaliadores aparecem como Avaliador 1, Avaliador 2 etc., sem nome nem cargo. Admin e Professores continuam vendo os nomes.</span></span>
+      </label>
     </div>`;
   $('copyAlunoUrl').onclick = () => { navigator.clipboard.writeText(alunoUrl).catch(()=>{}); showToast('Copiado!'); };
   $('copyProfUrl').onclick = () => { navigator.clipboard.writeText(profUrl).catch(()=>{}); showToast('Copiado!'); };
+  const anon = $('cfgAnonBanca');
+  sb.from('app_settings').select('value').eq('key', 'anonymize_banca').maybeSingle().then(({ data }) => {
+    anon.checked = data?.value === 'true'; anon.disabled = isReadOnly();
+  });
+  anon.onchange = async () => {
+    const want = anon.checked; anon.disabled = true;
+    const { error } = await sb.from('app_settings').upsert({ key: 'anonymize_banca', value: want ? 'true' : 'false' }, { onConflict: 'key' });
+    anon.disabled = false;
+    if(error){ anon.checked = !want; showAlert('Não foi possível salvar: ' + error.message); return; }
+    showToast(want ? 'Banca anonimizada para os alunos.' : 'Banca visível para os alunos.');
+  };
 }
 
 /* ======================= ADMIN: CONVITE DA BANCA ======================= */
